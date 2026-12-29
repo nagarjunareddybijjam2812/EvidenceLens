@@ -36,3 +36,33 @@ el('run').onclick=async()=>{
  }catch{output.replaceChildren();el('statusline').textContent='Analysis unavailable. Check browser network permissions, model, key and JSON response.'}
  finally{fields.forEach(e=>e.disabled=false)}
 }
+const provenance=el('origin')
+source.addEventListener('input',()=>provenance.replaceChildren())
+el('sample').addEventListener('click',()=>provenance.replaceChildren())
+el('find').onclick=async()=>{
+ const key=el('tkey').value.trim(),query=el('query').value.trim(),choices=el('choices')
+ el('tkey').value=''
+ if(!key||!query){choices.textContent='Enter a query and key.';return}
+ el('find').disabled=true;choices.textContent='Searching…'
+ try{
+  const r=await fetch('https://api.tavily.com/search',{method:'POST',redirect:'error',signal:AbortSignal.timeout(25000),headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({query,max_results:3,search_depth:'basic'})})
+  if(!r.ok)throw Error()
+  const rows=(await r.json()).results
+  choices.textContent='Select a snippet to replace the source.'
+  for(const row of rows){
+   if(!row.content||!/^https:\/\//i.test(row.url))continue
+   const button=document.createElement('button')
+   button.textContent=row.title+' · '+new URL(row.url).hostname
+   button.onclick=()=>{
+    if(source.disabled)return
+    source.value=row.content.slice(0,12000);source.dispatchEvent(new Event('input'))
+    const link=document.createElement('a')
+    link.href=row.url;link.target='_blank';link.rel='noreferrer';link.textContent='Inspect original · '+new URL(row.url).hostname
+    provenance.replaceChildren(link)
+   }
+   choices.append(button)
+  }
+  if(!choices.children.length)choices.textContent='No suitable snippets.'
+ }catch{choices.textContent='Search unavailable. Check key and network permissions.'}
+ finally{el('find').disabled=false}
+}

@@ -9,3 +9,7 @@ On your own trusted copy, expand Live analysis, supply an enabled model ID and y
 The model returns verdicts and passages in claim order. Each quote must match a literal substring to appear as evidence. An offline check injected an invented quote and confirmed suppression. Exact text can still be irrelevant or misleading. Review each interpretation against context.
 
 OpenAI Codex assisted with implementation, writing and local checks.
+
+## Optional Tavily search
+
+On a trusted copy, enter a public query and Tavily key under Find a source. Choose one of up to three snippets. Verify the source link before analysis. Only the selected snippet is checked, not the entire original document. Editing the text clears attribution. This integration needs live credentials for validation.
