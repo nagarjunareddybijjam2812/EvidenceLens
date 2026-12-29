@@ -1,0 +1,10 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>EvidenceLens</title><link rel=stylesheet href=style.css>
+<header>EVIDENCELENS  /  READING ROOM</header><h1>Show me the passage.</h1>
+<p>Check up to six claims. Each cited passage must appear word for word in your source.</p>
+<main><section><label>Source<textarea id=src rows=5 maxlength=12000>The workshop runs online on 12 May. Students attend free. Applications close on 5 May.</textarea></label>
+<label>Claims · one per line<textarea id=claims rows=4>Students attend free.
+Applications close on 6 May.
+Certificates are included.</textarea></label>
+<button id=sample>Replay sample locally</button><details><summary>Live analysis · Nebius Token Factory</summary><small>Sending this form shares your source and claims directly with Nebius and can incur charges. Use only public text and your own key on a trusted copy. No key is saved by this app.</small>
+<input id=model placeholder="Enabled model ID" aria-label="Model ID"><input type=password id=keybox autocomplete=off placeholder="API key" aria-label="API key"><button id=run>Send to Nebius</button></details></section>
+<div><p id=statusline role=status></p><div id=results></div></div></main><small>Exact matching verifies quotation accuracy only. Review the interpretation yourself.</small><script src=app.js></script></html>
